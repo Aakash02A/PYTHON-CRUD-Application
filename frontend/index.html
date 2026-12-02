@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage student records with the Student Management System.">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">STUDENT RECORDS</p>
+        <h1>Student Management System</h1>
+        <p class="subtitle">Keep your student information organized in one place.</p>
+      </div>
+      <button class="button button-primary" id="add-student-button" type="button">
+        <span aria-hidden="true">+</span> Add student
+      </button>
+    </header>
+
+    <section class="summary-card" aria-label="Student summary">
+      <div class="summary-icon" aria-hidden="true">ST</div>
+      <div>
+        <p class="summary-label">Total students</p>
+        <p class="summary-count" id="student-count" aria-live="polite">—</p>
+      </div>
+    </section>
+
+    <section class="table-card" aria-labelledby="student-list-heading">
+      <div class="table-heading">
+        <div>
+          <h2 id="student-list-heading">All students</h2>
+          <p>View and manage registered student details.</p>
+        </div>
+        <button class="button button-secondary" id="refresh-button" type="button">Refresh</button>
+      </div>
+      <p class="notification" id="notification" role="status" hidden></p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Student ID</th>
+              <th scope="col">Name</th>
+              <th scope="col">Email</th>
+              <th scope="col">Age</th>
+              <th scope="col">Course</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="student-rows">
+            <tr><td class="table-message" colspan="6">Loading students…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="student-dialog" id="student-dialog" aria-labelledby="form-heading">
+    <form id="student-form">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">STUDENT DETAILS</p>
+          <h2 id="form-heading">Add student</h2>
+        </div>
+        <button class="icon-button" id="close-dialog-button" type="button" aria-label="Close form">×</button>
+      </div>
+      <input id="student-id" name="id" type="hidden">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" maxlength="100" autocomplete="name" required>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" maxlength="320" autocomplete="email" required>
+      <label for="age">Age</label>
+      <input id="age" name="age" type="number" min="1" max="120" required>
+      <label for="course">Course</label>
+      <input id="course" name="course" type="text" maxlength="100" required>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button button-secondary" id="cancel-button" type="button">Cancel</button>
+        <button class="button button-primary" id="save-button" type="submit">Save student</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="confirm-dialog" id="delete-dialog" aria-labelledby="delete-heading">
+    <h2 id="delete-heading">Delete student?</h2>
+    <p id="delete-message"></p>
+    <div class="dialog-actions">
+      <button class="button button-secondary" id="cancel-delete-button" type="button">Cancel</button>
+      <button class="button button-danger" id="confirm-delete-button" type="button">Delete student</button>
+    </div>
+  </dialog>
+</body>
+</html>
